@@ -1,7 +1,7 @@
-coverage==7.17.0
-Django==5.2.18
+coverage==7.17.5
+Django==5.2.19
 django-appconf==1.2.0
-django-compressor==4.6.0
+django-compressor==4.7.0
 django-echarts==0.6.0
 django-haystack==3.4.0
 django-ipware==7.0.1
@@ -14,13 +14,13 @@ greenlet==3.5.6
 htmlgenerator==1.2.33
 jieba==0.42.1
 Jinja2==3.1.6
-Markdown==3.11.2
+Markdown==3.11.4
 MarkupSafe==3.0.4
-mysqlclient==2.3.0
-nh3==0.3.7
+mysqlclient==2.3.2
+nh3==0.3.8
 openai==2.54.0
 pillow==13.0.0
-prettytable==3.18.0
+prettytable==3.19.0
 propcache==0.5.4
 pycparser==3.12
 pyecharts==2.1.0
@@ -45,6 +45,6 @@ beautifulsoup4==4.15.0
 certifi>=2024.12.14
 configobj>=5.0.9
 cryptography>=43.0.3
-idna>=3.19
+idna>=3.20
 urllib3>=2.8.0
 wheel>=0.47.0
