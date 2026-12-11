@@ -5,7 +5,7 @@ import urllib
 
 from django import template
 from django.conf import settings
-from django.db.models import Q
+from django.db.models import Count, Prefetch, Q
 from django.shortcuts import get_object_or_404
 from django.template.defaultfilters import stringfilter
 from django.templatetags.static import static
@@ -557,6 +557,17 @@ def query(qs, **kwargs):
           {% endfor %}
     """
     return qs.filter(**kwargs)
+
+
+@register.simple_tag
+def nav_category_tree():
+    """ Top level categories with their children in ``nav_children`` and
+    the number of articles of each child in ``article_count``. Usage:
+          {% nav_category_tree as nav_top_cats %}
+    """
+    children = Category.objects.annotate(article_count=Count('article'))
+    return Category.objects.filter(parent_category__isnull=True).prefetch_related(
+        Prefetch('category_set', queryset=children, to_attr='nav_children'))
 
 
 @register.filter

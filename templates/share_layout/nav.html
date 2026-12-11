@@ -39,10 +39,9 @@
             </a>
 
             {# Each top-level category as its own nav link #}
-            {% query nav_category_list parent_category__isnull=True as nav_top_cats %}
+            {% nav_category_tree as nav_top_cats %}
             {% for category in nav_top_cats %}
-                {% query nav_category_list parent_category=category as nav_children %}
-                {% if nav_children %}
+                {% if category.nav_children %}
                 {# Category with children — hover dropdown #}
                 <div class="relative" x-data="{ open: false }"
                      @mouseenter="open = true" @mouseleave="open = false">
@@ -65,12 +64,12 @@
                          class="absolute left-0 top-full z-50 mt-1 min-w-48 overflow-hidden rounded-xl border border-border bg-card p-1.5 shadow-xl shadow-foreground/5"
                          role="menu"
                          x-cloak>
-                        {% for child in nav_children %}
+                        {% for child in category.nav_children %}
                             <a href="{{ child.get_absolute_url }}"
                                @click="open = false"
                                class="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary hover:text-primary">
                                 <span>{{ child.name }}</span>
-                                <span class="text-xs text-muted-foreground tabular-nums">{{ child.article_set.count }}</span>
+                                <span class="text-xs text-muted-foreground tabular-nums">{{ child.article_count }}</span>
                             </a>
                         {% endfor %}
                     </div>
@@ -204,10 +203,9 @@
             </a>
 
             {# Mobile Categories — flat, mirroring desktop nav #}
-            {% query nav_category_list parent_category__isnull=True as mobile_top_cats %}
+            {% nav_category_tree as mobile_top_cats %}
             {% for category in mobile_top_cats %}
-                {% query nav_category_list parent_category=category as mobile_children %}
-                {% if mobile_children %}
+                {% if category.nav_children %}
                 {# Parent with children: link + expandable sub-items #}
                 <div x-data="{ mobileSubOpen: false }">
                     <div class="flex items-center">
@@ -228,12 +226,12 @@
                     <div x-show="mobileSubOpen" x-transition
                          class="ml-4 flex flex-col gap-0.5 border-l-2 border-border pl-3"
                          x-cloak>
-                        {% for child in mobile_children %}
+                        {% for child in category.nav_children %}
                             <a href="{{ child.get_absolute_url }}"
                                @click="$store.nav.mobileOpen = false"
                                class="flex items-center justify-between rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-primary">
                                 <span>{{ child.name }}</span>
-                                <span class="text-xs tabular-nums">{{ child.article_set.count }}</span>
+                                <span class="text-xs tabular-nums">{{ child.article_count }}</span>
                             </a>
                         {% endfor %}
                     </div>
