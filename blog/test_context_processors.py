@@ -3,7 +3,10 @@ Test cases for blog context processors
 """
 from unittest.mock import patch, Mock
 
+from django.db import connection
+from django.template.loader import render_to_string
 from django.test import TestCase, RequestFactory
+from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 from accounts.models import BlogUser
@@ -372,3 +375,51 @@ class SeoProcessorTest(TestCase):
         # 验证COLOR_SCHEME存在且有值
         self.assertIn('COLOR_SCHEME', result)
         self.assertIsNotNone(result['COLOR_SCHEME'])
+
+
+class NavCategoryQueryTest(TestCase):
+    """导航分类菜单的查询次数不应随分类数量增长"""
+
+    def setUp(self):
+        cache.clear()
+        self.user = BlogUser.objects.create_user(
+            username='navuser', email='nav@example.com', password='testpassword')
+
+    def tearDown(self):
+        cache.clear()
+
+    def _make_categories(self, indexes, children_per_parent):
+        for i in indexes:
+            parent = Category.objects.create(name='parent-%d' % i, slug='parent-%d' % i)
+            for j in range(children_per_parent):
+                child = Category.objects.create(
+                    name='child-%d-%d' % (i, j), slug='child-%d-%d' % (i, j),
+                    parent_category=parent)
+                Article.objects.create(
+                    title='article-%d-%d' % (i, j), body='body', author=self.user,
+                    type='a', status='p', category=child)
+
+    def _render_nav(self):
+        request = RequestFactory().get('/')
+        request.user = self.user
+        context = seo_processor(request)
+        with CaptureQueriesContext(connection) as queries:
+            html = render_to_string('share_layout/nav.html', context, request=request)
+        return html, len(queries)
+
+    def test_nav_queries_do_not_grow_with_category_count(self):
+        self._make_categories(range(1), 1)
+        _, few = self._render_nav()
+        cache.clear()
+        self._make_categories(range(1, 5), 3)
+        html, many = self._render_nav()
+        self.assertEqual(few, many)
+        self.assertIn('child-4-2', html)
+
+    def test_nav_child_article_count(self):
+        self._make_categories(range(1), 1)
+        child = Category.objects.get(name='child-0-0')
+        Article.objects.create(
+            title='second', body='body', author=self.user, type='a', status='p', category=child)
+        html, _ = self._render_nav()
+        self.assertIn('>2</span>', html)
