@@ -27,6 +27,17 @@
     "vite": "^6.4.6"
   },
   "overrides": {
-    "esbuild": ">=0.25.0"
+    "esbuild": ">=0.25.0",
+    "css-what": "8.1.0",
+    "postcss-selector-parser": "7.1.6",
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    },
+    "tailwindcss": {
+      "postcss-selector-parser": "6.1.6"
+    },
+    "postcss-nested": {
+      "postcss-selector-parser": "6.1.6"
+    }
   }
 }
