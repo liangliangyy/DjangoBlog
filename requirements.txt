@@ -1,5 +1,5 @@
-coverage==7.17.5
-Django==5.2.19
+coverage==7.18.1
+Django==5.2.20
 django-appconf==1.2.0
 django-compressor==4.7.0
 django-echarts==0.6.0
@@ -14,7 +14,7 @@ greenlet==3.5.6
 htmlgenerator==1.2.33
 jieba==0.42.1
 Jinja2==3.1.6
-Markdown==3.11.4
+Markdown==3.11.5
 MarkupSafe==3.0.4
 mysqlclient==2.3.2
 nh3==0.3.8
@@ -24,7 +24,7 @@ prettytable==3.19.0
 propcache==0.5.4
 pycparser==3.12
 pyecharts==2.1.0
-Pygments==2.21.0
+Pygments==2.21.1
 python-dateutil==2.9.0.post0
 python-ipware==3.0.0
 python-logstash==0.4.8
